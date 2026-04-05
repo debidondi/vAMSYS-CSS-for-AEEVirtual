@@ -1,0 +1,221 @@
+/*
+VAMSYS V5 THEME
+Aegean Airlines + Olympic Air Inspired
+Modern, Clean, Maintainable
+Author: Andrew D.
+*/
+
+:root {
+  /* Core Brand Colors */
+  --aegean-blue: 0, 51, 102;
+  --aegean-light-blue: 0, 102, 153;
+  --olympic-gold: 212, 175, 55;
+
+  /* Semantic Colors */
+  --primary-rgb: var(--aegean-blue);
+  --secondary-rgb: var(--olympic-gold);
+  --accent-rgb: var(--aegean-light-blue);
+
+  /* Neutral Palette (KEEP THIS CLEAN) */
+  --gray-50: 249, 250, 251;
+  --gray-100: 243, 244, 246;
+  --gray-200: 229, 231, 235;
+  --gray-300: 209, 213, 219;
+  --gray-400: 156, 163, 175;
+  --gray-500: 107, 114, 128;
+  --gray-600: 75, 85, 99;
+  --gray-700: 55, 65, 81;
+  --gray-800: 31, 41, 55;
+  --gray-900: 17, 24, 39;
+
+  /* UI Mapping */
+  --primary: rgb(var(--primary-rgb));
+  --secondary: rgb(var(--secondary-rgb));
+  --accent: rgb(var(--accent-rgb));
+
+  --tw-body-color: rgb(var(--gray-800));
+  --tw-menu-item-color: rgb(var(--gray-700));
+  --tw-menu-item-hover-color: rgb(var(--primary-rgb));
+  --tw-menu-item-active-color: rgb(var(--secondary-rgb));
+}
+
+/* ======================
+   TYPOGRAPHY
+====================== */
+body {
+  font-weight: 400;
+  letter-spacing: 0.2px;
+}
+
+.menu .menu-item .menu-link > .menu-text {
+  font-weight: 500;
+}
+
+/* ======================
+   BUTTONS
+====================== */
+.btn {
+  border-radius: 10px;
+  transition: all 0.25s ease;
+}
+
+.btn.btn-sm {
+  background: rgb(var(--primary-rgb));
+  color: white;
+}
+
+.btn.btn-sm:hover {
+  background: rgb(var(--secondary-rgb));
+  transform: translateY(-1px);
+}
+
+.btn-primary {
+  background: rgb(var(--primary-rgb));
+  border-color: rgb(var(--primary-rgb));
+}
+
+.btn-primary:hover {
+  background: rgb(var(--accent-rgb));
+  border-color: rgb(var(--accent-rgb));
+}
+
+/* ======================
+   CARDS
+====================== */
+.card {
+  border-radius: 14px;
+  border: 1px solid rgb(var(--gray-200));
+  box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+}
+
+.card-title {
+  color: rgb(var(--primary-rgb));
+  font-weight: 600;
+}
+
+.card.card-primary {
+  background: linear-gradient(135deg,
+    rgb(var(--primary-rgb)),
+    rgb(var(--accent-rgb))
+  );
+  color: white;
+}
+
+.card.card-warning,
+.card.card-danger {
+  background: rgb(var(--secondary-rgb));
+  color: white;
+}
+
+/* ======================
+   TABLES
+====================== */
+.table tbody tr:hover {
+  background: rgb(var(--primary-rgb) / 0.05);
+}
+
+.striped-table table tbody tr td {
+  color: rgb(var(--gray-700));
+}
+
+/* ======================
+   LINKS & TEXT
+====================== */
+.text-primary-600 {
+  color: rgb(var(--primary-rgb));
+}
+
+.text-muted {
+  color: rgb(var(--gray-500));
+}
+
+/* ======================
+   BADGES
+====================== */
+.badge {
+  border-radius: 8px;
+  padding: 4px 10px;
+}
+
+.badge-success {
+  background: rgb(var(--primary-rgb));
+  color: white;
+}
+
+/* ======================
+   INPUTS
+====================== */
+.fi-input,
+.fi-select-input {
+  border-radius: 10px;
+  border: 1px solid rgb(var(--gray-300));
+}
+
+.fi-input:focus,
+.fi-select-input:focus {
+  border-color: rgb(var(--primary-rgb));
+  box-shadow: 0 0 0 3px rgb(var(--primary-rgb) / 0.15);
+}
+
+/* ======================
+   MAP UI
+====================== */
+.sidebar-header {
+  background: rgb(var(--primary-rgb) / 0.05);
+  color: rgb(var(--primary-rgb));
+}
+
+.dispatch-btn {
+  background: rgb(var(--secondary-rgb));
+  border: none;
+}
+
+.dispatch-btn:hover {
+  background: rgb(var(--secondary-rgb) / 0.8);
+}
+
+/* ======================
+   DARK MODE
+====================== */
+:root:is(.dark) {
+  --tw-body-bg: #0f172a;
+  --tw-body-color: #cbd5f5;
+}
+
+.dark body {
+  background: var(--tw-body-bg);
+  color: var(--tw-body-color);
+}
+
+.card:is(.dark *) {
+  background: #1e293b;
+  border-color: #334155;
+}
+
+.btn:is(.dark *) {
+  background: rgb(var(--secondary-rgb));
+  color: white;
+}
+
+.btn:hover:is(.dark *) {
+  background: rgb(var(--secondary-rgb) / 0.8);
+}
+
+.sidebar-header:is(.dark *) {
+  background: rgb(var(--secondary-rgb) / 0.1);
+  color: white;
+}
+
+/* ======================
+   MICRO-INTERACTIONS
+====================== */
+.card,
+.btn,
+.badge {
+  transition: all 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}

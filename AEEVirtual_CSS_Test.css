@@ -1,0 +1,292 @@
+/*
+VAMSYS V5 OPS THEME
+Aviation Operations Optimized UI
+Inspired by Aegean Airlines + OCC Systems
+
+Author: Andrew D.
+Version: FINAL
+*/
+
+/* ======================
+   ROOT TOKENS
+====================== */
+:root {
+  /* BRAND */
+  --aegean-blue: 0, 51, 102;
+  --aegean-light-blue: 0, 102, 153;
+  --olympic-gold: 212, 175, 55;
+
+  /* SEMANTIC */
+  --primary-rgb: var(--aegean-blue);
+  --secondary-rgb: var(--olympic-gold);
+  --accent-rgb: var(--aegean-light-blue);
+
+  /* STATUS (OPS CRITICAL) */
+  --status-enroute: 59, 130, 246;
+  --status-boarding: 234, 179, 8;
+  --status-delayed: 249, 115, 22;
+  --status-diverted: 168, 85, 247;
+  --status-cancelled: 239, 68, 68;
+  --status-arrived: 34, 197, 94;
+
+  /* PRIORITY */
+  --priority-low: 100, 116, 139;
+  --priority-medium: 59, 130, 246;
+  --priority-high: 245, 158, 11;
+  --priority-critical: 220, 38, 38;
+
+  /* NEUTRALS */
+  --gray-50: 249, 250, 251;
+  --gray-100: 243, 244, 246;
+  --gray-200: 229, 231, 235;
+  --gray-300: 209, 213, 219;
+  --gray-400: 156, 163, 175;
+  --gray-500: 107, 114, 128;
+  --gray-600: 75, 85, 99;
+  --gray-700: 55, 65, 81;
+  --gray-800: 31, 41, 55;
+  --gray-900: 17, 24, 39;
+
+  /* SPACING SYSTEM */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+
+  /* SHADOW SYSTEM */
+  --shadow-sm: 0 2px 6px rgba(0,0,0,0.05);
+  --shadow-md: 0 6px 18px rgba(0,0,0,0.08);
+  --shadow-lg: 0 12px 30px rgba(0,0,0,0.12);
+
+  /* UI */
+  --primary: rgb(var(--primary-rgb));
+  --secondary: rgb(var(--secondary-rgb));
+  --accent: rgb(var(--accent-rgb));
+}
+
+/* ======================
+   TYPOGRAPHY
+====================== */
+body {
+  font-weight: 400;
+  letter-spacing: 0.2px;
+  color: rgb(var(--gray-800));
+}
+
+h1 { font-size: 28px; font-weight: 700; }
+h2 { font-size: 22px; font-weight: 600; }
+h3 { font-size: 18px; font-weight: 600; }
+
+/* ======================
+   LAYOUT
+====================== */
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 var(--space-lg);
+}
+
+/* ======================
+   SIDEBAR (MISSION CONTROL)
+====================== */
+.sidebar {
+  background: #0b1220;
+  color: #cbd5f5;
+}
+
+.menu-link.active {
+  background: rgb(var(--primary-rgb) / 0.15);
+  border-left: 3px solid rgb(var(--secondary-rgb));
+}
+
+/* ======================
+   BUTTONS
+====================== */
+.btn {
+  border-radius: 10px;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.btn-primary {
+  background: rgb(var(--primary-rgb));
+  color: white;
+}
+
+.btn-primary:hover {
+  background: rgb(var(--accent-rgb));
+}
+
+.btn-secondary {
+  background: rgb(var(--gray-200));
+}
+
+.btn-dispatch {
+  background: rgb(var(--priority-high));
+  color: white;
+  font-weight: 600;
+}
+
+.btn-dispatch-critical {
+  background: rgb(var(--priority-critical));
+  color: white;
+  animation: subtlePulse 1.2s infinite alternate;
+}
+
+/* ======================
+   CARDS
+====================== */
+.card {
+  border-radius: 14px;
+  border: 1px solid rgb(var(--gray-200));
+  box-shadow: var(--shadow-md);
+  padding: var(--space-md);
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* ======================
+   FLIGHT CARD
+====================== */
+.flight-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-md);
+  border-radius: 12px;
+  border: 1px solid rgb(var(--gray-200));
+}
+
+.flight-code {
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.flight-route {
+  font-size: 13px;
+  color: rgb(var(--gray-500));
+}
+
+/* ======================
+   TABLES (DATA DENSE)
+====================== */
+.table {
+  font-size: 13px;
+}
+
+.table td {
+  padding: 8px 10px;
+}
+
+.table thead {
+  background: rgb(var(--gray-100));
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+.table tbody tr:nth-child(even) {
+  background: rgb(var(--gray-50));
+}
+
+.table tbody tr:hover {
+  background: rgb(var(--primary-rgb) / 0.08);
+}
+
+/* ======================
+   BADGES (FLIGHT STATUS)
+====================== */
+.badge-flight {
+  font-weight: 600;
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.badge-enroute { background: rgb(var(--status-enroute) / 0.15); color: rgb(var(--status-enroute)); }
+.badge-delayed { background: rgb(var(--status-delayed) / 0.15); color: rgb(var(--status-delayed)); }
+.badge-cancelled { background: rgb(var(--status-cancelled) / 0.15); color: rgb(var(--status-cancelled)); }
+
+/* ======================
+   LIVE INDICATOR
+====================== */
+.live-dot {
+  width: 8px;
+  height: 8px;
+  background: rgb(var(--status-arrived));
+  border-radius: 50%;
+  position: relative;
+}
+
+.live-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: inherit;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 0.6; }
+  100% { transform: scale(2.5); opacity: 0; }
+}
+
+/* ======================
+   INPUTS
+====================== */
+.fi-input,
+.fi-select-input {
+  border-radius: 10px;
+  border: 1px solid rgb(var(--gray-300));
+}
+
+.fi-input:focus {
+  border-color: rgb(var(--primary-rgb));
+  box-shadow: 0 0 0 3px rgb(var(--primary-rgb) / 0.15);
+}
+
+/* ======================
+   STATES
+====================== */
+.is-muted { opacity: 0.6; }
+.is-critical { border-left: 3px solid rgb(var(--priority-critical)); }
+.is-highlight { background: rgb(var(--primary-rgb) / 0.1); }
+
+/* ======================
+   DARK MODE (OPS MODE)
+====================== */
+:root:is(.dark) {
+  --tw-body-bg: #020617;
+  --tw-body-color: #e2e8f0;
+}
+
+.dark body {
+  background: var(--tw-body-bg);
+  color: var(--tw-body-color);
+}
+
+.dark .card {
+  background: #0f172a;
+  border: 1px solid #1e293b;
+}
+
+.dark .table thead {
+  background: #020617;
+}
+
+.dark .fi-input {
+  background: #020617;
+  border-color: #334155;
+  color: white;
+}
+
+/* ======================
+   ANIMATIONS
+====================== */
+@keyframes subtlePulse {
+  from { transform: scale(1); }
+  to { transform: scale(1.03); }
+}
